@@ -285,6 +285,10 @@ public class DeviceListAdapter extends BaseAdapter {
       update();
       dialog.cancel();
     });
+    itemSetDeviceBinding.buttonExport.setOnClickListener(v -> {
+      dialog.cancel();
+      DeviceConfigHelper.exportDevice(context, device);
+    });
     dialog.show();
     itemSetDeviceBinding.buttonPushFile.setOnClickListener(v -> {
       dialog.cancel();

@@ -8,6 +8,7 @@ import android.widget.Toast;
 import com.shiyunjin.easycontrolnext.app.R;
 import com.shiyunjin.easycontrolnext.app.databinding.ActivitySetBinding;
 import com.shiyunjin.easycontrolnext.app.entity.AppData;
+import com.shiyunjin.easycontrolnext.app.helper.DeviceConfigHelper;
 import com.shiyunjin.easycontrolnext.app.helper.PublicTools;
 import com.shiyunjin.easycontrolnext.app.helper.ViewTools;
 
@@ -44,8 +45,12 @@ public class SetActivity extends Activity {
       Toast.makeText(this, getString(R.string.toast_change_locale), Toast.LENGTH_SHORT).show();
     }).getRoot());
 
+    // 备份与恢复
+    activitySetBinding.setBackup.addView(ViewTools.createTextCard(this, getString(R.string.set_backup_export_all), () -> DeviceConfigHelper.exportAllDevices(this)).getRoot());
+    activitySetBinding.setBackup.addView(ViewTools.createTextCard(this, getString(R.string.set_backup_import), () -> DeviceConfigHelper.showImportDialog(this, null)).getRoot());
+
     activitySetBinding.setAbout.addView(ViewTools.createTextCard(this, getString(R.string.set_about_website), () -> PublicTools.startUrl(this, "https://github.com/shiyunjin/EasyControlNext")).getRoot());
-   }
+  }
 
   // 设置按钮监听
   private void setButtonListener() {

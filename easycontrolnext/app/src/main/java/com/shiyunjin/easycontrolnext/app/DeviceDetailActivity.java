@@ -22,6 +22,7 @@ import com.shiyunjin.easycontrolnext.app.databinding.ItemScanAddressListBinding;
 import com.shiyunjin.easycontrolnext.app.databinding.ItemTextBinding;
 import com.shiyunjin.easycontrolnext.app.entity.AppData;
 import com.shiyunjin.easycontrolnext.app.entity.Device;
+import com.shiyunjin.easycontrolnext.app.helper.DeviceConfigHelper;
 import com.shiyunjin.easycontrolnext.app.helper.MyBroadcastReceiver;
 import com.shiyunjin.easycontrolnext.app.helper.PublicTools;
 import com.shiyunjin.easycontrolnext.app.helper.ViewTools;
@@ -71,6 +72,11 @@ public class DeviceDetailActivity extends Activity {
     activityDeviceDetailBinding.customResolution.setVisibility(device.customResolutionOnConnect ? View.VISIBLE : View.GONE);
     activityDeviceDetailBinding.customResolutionWidth.setText(String.valueOf(device.customResolutionWidth));
     activityDeviceDetailBinding.customResolutionHeight.setText(String.valueOf(device.customResolutionHeight));
+    // 清除原有动态添加的卡片
+    activityDeviceDetailBinding.layoutOnConnectSub.removeAllViews();
+    activityDeviceDetailBinding.layoutOnRunningSub.removeAllViews();
+    activityDeviceDetailBinding.layoutOnCloseSub.removeAllViews();
+    activityDeviceDetailBinding.layoutOptionSub.removeAllViews();
     // 连接时操作
     activityDeviceDetailBinding.layoutOnConnect.setOnClickListener(v -> activityDeviceDetailBinding.layoutOnConnectSub.setVisibility(activityDeviceDetailBinding.layoutOnConnectSub.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
     activityDeviceDetailBinding.layoutOnConnectSub.addView(ViewTools.createSwitchCard(this, getString(R.string.device_custom_resolution_on_connect), getString(R.string.device_custom_resolution_on_connect_detail), device.customResolutionOnConnect, isChecked -> activityDeviceDetailBinding.customResolution.setVisibility(isChecked ? View.VISIBLE : View.GONE)).getRoot(), 0);
@@ -108,6 +114,16 @@ public class DeviceDetailActivity extends Activity {
   private void setListener() {
     activityDeviceDetailBinding.backButton.setOnClickListener(v -> finish());
     activityDeviceDetailBinding.buttonScan.setOnClickListener(v -> scanAddress());
+    activityDeviceDetailBinding.buttonExportConfig.setOnClickListener(v -> {
+      saveInputToDevice();
+      DeviceConfigHelper.exportDevice(this, device);
+    });
+    activityDeviceDetailBinding.buttonImportConfig.setOnClickListener(v -> {
+      DeviceConfigHelper.showImportDialog(this, imported -> {
+        DeviceConfigHelper.copySettings(imported, device);
+        drawUI();
+      });
+    });
     // 设置确认按钮监听
     activityDeviceDetailBinding.ok.setOnClickListener(v -> {
       String name = String.valueOf(activityDeviceDetailBinding.name.getText());
@@ -162,5 +178,38 @@ public class DeviceDetailActivity extends Activity {
         dialog.show();
       });
     }).start();
+  }
+
+  private void saveInputToDevice() {
+    String name = String.valueOf(activityDeviceDetailBinding.name.getText());
+    if (!name.isEmpty() && !name.equals("----")) {
+      device.name = name;
+    }
+    String address = String.valueOf(activityDeviceDetailBinding.address.getText());
+    device.address = device.isLinkDevice() ? device.uuid : address;
+    device.startApp = String.valueOf(activityDeviceDetailBinding.startApp.getText());
+    try {
+      device.adbPort = Integer.parseInt(String.valueOf(activityDeviceDetailBinding.adbPort.getText()));
+    } catch (Exception ignored) {
+    }
+    try {
+      device.serverPort = Integer.parseInt(String.valueOf(activityDeviceDetailBinding.serverPort.getText()));
+    } catch (Exception ignored) {
+    }
+    try {
+      device.pairPort = Integer.parseInt(String.valueOf(activityDeviceDetailBinding.pairPort.getText()));
+    } catch (Exception ignored) {
+    }
+    device.pairKey = String.valueOf(activityDeviceDetailBinding.pairKey.getText());
+    String width = String.valueOf(activityDeviceDetailBinding.customResolutionWidth.getText());
+    String height = String.valueOf(activityDeviceDetailBinding.customResolutionHeight.getText());
+    if (activityDeviceDetailBinding.customResolution.getVisibility() != View.GONE && !width.isEmpty() && !height.isEmpty()) {
+      try {
+        device.customResolutionWidth = Integer.parseInt(width);
+        device.customResolutionHeight = Integer.parseInt(height);
+        device.customResolutionOnConnect = true;
+      } catch (Exception ignored) {
+      }
+    }
   }
 }

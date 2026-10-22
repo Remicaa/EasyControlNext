@@ -143,4 +143,26 @@
   <string name="launch_device_show_all_apps">Show system apps</string>
   <string name="launch_device_select_hint">Select App</string>
 
+  <!-- 设备设置模块导出 -->
+  <string name="set_device_button_export">Export</string>
+
+  <!-- 设备配置导出/导入 -->
+  <string name="config_export_title">Export Settings</string>
+  <string name="config_export_all_title">Export All Devices</string>
+  <string name="config_export_subtitle">Device configuration ready to export</string>
+  <string name="config_export_button_copy">Copy to Clipboard</string>
+  <string name="config_export_button_share">Share / Save</string>
+  <string name="config_import_title">Import Settings</string>
+  <string name="config_import_subtitle">Paste JSON configuration below</string>
+  <string name="config_import_paste">Paste from Clipboard</string>
+  <string name="config_import_button">Import</string>
+  <string name="config_import_success">Imported successfully</string>
+  <string name="config_import_failed">Invalid configuration format</string>
+  <string name="config_no_devices">No devices to export</string>
+  <string name="set_backup_title">Backup &amp; Restore</string>
+  <string name="set_backup_export_all">Export all device settings</string>
+  <string name="set_backup_export_all_detail">Export all saved devices as JSON</string>
+  <string name="set_backup_import">Import device settings</string>
+  <string name="set_backup_import_detail">Restore devices from JSON or clipboard</string>
+
 </resources>

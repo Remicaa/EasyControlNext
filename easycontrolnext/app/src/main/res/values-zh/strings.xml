@@ -143,4 +143,26 @@
   <string name="launch_device_show_all_apps">显示系统应用</string>
   <string name="launch_device_select_hint">选择应用</string>
 
+  <!-- 设备设置模块导出 -->
+  <string name="set_device_button_export">导出配置</string>
+
+  <!-- 设备配置导出/导入 -->
+  <string name="config_export_title">导出配置</string>
+  <string name="config_export_all_title">导出所有设备</string>
+  <string name="config_export_subtitle">设备配置已准备好导出</string>
+  <string name="config_export_button_copy">复制到剪贴板</string>
+  <string name="config_export_button_share">分享 / 保存</string>
+  <string name="config_import_title">导入配置</string>
+  <string name="config_import_subtitle">在下方粘贴设备 JSON 配置</string>
+  <string name="config_import_paste">从剪贴板粘贴</string>
+  <string name="config_import_button">立即导入</string>
+  <string name="config_import_success">导入成功</string>
+  <string name="config_import_failed">配置格式不正确</string>
+  <string name="config_no_devices">没有可导出的设备</string>
+  <string name="set_backup_title">备份与恢复</string>
+  <string name="set_backup_export_all">导出所有设备配置</string>
+  <string name="set_backup_export_all_detail">将所有已保存设备导出为 JSON</string>
+  <string name="set_backup_import">导入设备配置</string>
+  <string name="set_backup_import_detail">从 JSON 或剪贴板恢复设备配置</string>
+
 </resources>
