@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">EasyControlNext</string>
   <string name="app_name_simple">EasyControlNext</string>
-  <string name="app_name_dev">EasyControlNextBeta</string>
+  <string name="app_name_dev">EasyControlNext</string>
 
   <!-- 主页 -->
   <string name="main_poem">Light up with pleasure</string>

@@ -11,9 +11,10 @@ if (keystorePropertiesFile.exists()) {
 android {
   namespace = 'com.shiyunjin.easycontrolnext.app'
   compileSdk = 36
+  buildToolsVersion = '36.1.0'
 
   defaultConfig {
-    applicationId "com.shiyunjin.easycontrolnext.app"
+    applicationId "com.remicaa.easycontrolnext"
     minSdk 21
     targetSdk 34
     versionCode 10012
@@ -43,7 +44,7 @@ android {
   buildTypes {
     debug {
       buildConfigField "boolean", "ENABLE_DEBUG_FEATURE", "true"
-      manifestPlaceholders = [app_name: "@string/app_name_dev", app_icon: "@mipmap/ic_launcher_dev", app_icon_round: "@mipmap/ic_launcher_dev_round"]
+      manifestPlaceholders = [app_name: "@string/app_name", app_icon: "@mipmap/ic_launcher", app_icon_round: "@mipmap/ic_launcher_round"]
       debuggable true
     }
     release {
@@ -56,7 +57,8 @@ android {
       if (keystorePropertiesFile.exists()) {
         signingConfig = signingConfigs.release
       } else {
-        println "Keystore properties file not found. No signing configuration will be applied."
+        signingConfig = signingConfigs.debug
+        println "Keystore properties file not found. Using debug signing configuration for release."
       }
     }
   }

@@ -4,7 +4,8 @@ plugins {
 
 android {
   namespace = 'com.shiyunjin.easycontrolnext.server'
-    compileSdk = 36
+  compileSdk = 36
+  buildToolsVersion = '36.1.0'
 
     defaultConfig {
     minSdk = 21
