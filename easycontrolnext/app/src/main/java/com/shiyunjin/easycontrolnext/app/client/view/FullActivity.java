@@ -130,6 +130,12 @@ public class FullActivity extends Activity implements SensorEventListener {
     activityFullBinding.buttonBack.setOnClickListener(v -> clientController.handleAction("buttonBack", null, 0));
     activityFullBinding.buttonHome.setOnClickListener(v -> clientController.handleAction("buttonHome", null, 0));
     activityFullBinding.buttonSwitch.setOnClickListener(v -> clientController.handleAction("buttonSwitch", null, 0));
+    if (activityFullBinding.buttonVolumeDown != null) {
+      activityFullBinding.buttonVolumeDown.setOnClickListener(v -> clientController.handleAction("buttonVolumeDown", null, 0));
+    }
+    if (activityFullBinding.buttonVolumeUp != null) {
+      activityFullBinding.buttonVolumeUp.setOnClickListener(v -> clientController.handleAction("buttonVolumeUp", null, 0));
+    }
     activityFullBinding.buttonApp.setOnClickListener(v -> {
       clientController.handleAction("changeToApp", null, 0);
       changeBarView();

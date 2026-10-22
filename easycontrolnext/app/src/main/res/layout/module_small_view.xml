@@ -67,6 +67,26 @@
         android:src="@drawable/square"
         android:tint="@color/onCardBackground" />
 
+      <ImageView
+        android:id="@+id/button_volume_down"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:focusable="false"
+        android:padding="4dp"
+        android:src="@drawable/volume_down"
+        android:tint="@color/onCardBackground" />
+
+      <ImageView
+        android:id="@+id/button_volume_up"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:focusable="false"
+        android:padding="4dp"
+        android:src="@drawable/volume_up"
+        android:tint="@color/onCardBackground" />
+
     </LinearLayout>
   </LinearLayout>
 

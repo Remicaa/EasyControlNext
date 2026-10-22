@@ -17,6 +17,7 @@ import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Display;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.TextureView;
 import android.view.View;
@@ -179,6 +180,12 @@ public class ClientController implements TextureView.SurfaceTextureListener {
           break;
         case "buttonSwitch":
           clientStream.writeToMain(ControlPacket.createKeyEvent(187, 0));
+          break;
+        case "buttonVolumeUp":
+          clientStream.writeToMain(ControlPacket.createKeyEvent(KeyEvent.KEYCODE_VOLUME_UP, 0));
+          break;
+        case "buttonVolumeDown":
+          clientStream.writeToMain(ControlPacket.createKeyEvent(KeyEvent.KEYCODE_VOLUME_DOWN, 0));
           break;
         case "buttonRotate":
           clientStream.writeToMain(ControlPacket.createRotateEvent());

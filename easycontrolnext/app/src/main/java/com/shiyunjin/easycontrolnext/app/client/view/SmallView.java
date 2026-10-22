@@ -166,6 +166,8 @@ public class SmallView extends ViewOutlineProvider {
     smallView.buttonBack.setOnClickListener(v -> clientController.handleAction("buttonBack", null, 0));
     smallView.buttonHome.setOnClickListener(v -> clientController.handleAction("buttonHome", null, 0));
     smallView.buttonSwitch.setOnClickListener(v -> clientController.handleAction("buttonSwitch", null, 0));
+    smallView.buttonVolumeDown.setOnClickListener(v -> clientController.handleAction("buttonVolumeDown", null, 0));
+    smallView.buttonVolumeUp.setOnClickListener(v -> clientController.handleAction("buttonVolumeUp", null, 0));
     smallView.buttonApp.setOnClickListener(v -> {
       clientController.handleAction("changeToApp", null, 0);
       changeBarView();
