@@ -26,6 +26,19 @@ import com.shiyunjin.easycontrolnext.server.helper.ControlPacket;
 import com.shiyunjin.easycontrolnext.server.helper.FlowControl;
 import com.shiyunjin.easycontrolnext.server.helper.UdpVideo;
 import com.shiyunjin.easycontrolnext.server.helper.VideoEncode;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.util.Base64;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.ByteArrayOutputStream;
+import java.util.List;
+import com.shiyunjin.easycontrolnext.server.helper.FakeContext;
+import com.shiyunjin.easycontrolnext.server.helper.Workarounds;
 import com.shiyunjin.easycontrolnext.server.wrappers.ClipboardManager;
 import com.shiyunjin.easycontrolnext.server.wrappers.DisplayManager;
 import com.shiyunjin.easycontrolnext.server.wrappers.InputManager;
@@ -76,6 +89,11 @@ public final class Server {
   private static boolean canAudio = false;
 
   public static void main(String... args) {
+    if (args.length > 0 && "listApps".equals(args[0])) {
+      boolean includeSystem = args.length > 1 && "true".equalsIgnoreCase(args[1]);
+      listApps(includeSystem);
+      return;
+    }
     try {
       Options.parse(args);
       // 先占用端口，且在修改任何设备设置之前：若同端口已有服务端(例如正处于断线等待期)，
@@ -98,6 +116,8 @@ public final class Server {
     timeOutThread.start();
     ArrayList<Thread> threads = new ArrayList<>();
     try {
+      // 应用兼容补丁
+      Workarounds.apply();
       // 初始化
       setManagers();
       Device.init();
@@ -554,6 +574,81 @@ public final class Server {
         }
       } catch (Exception ignored) {
       }
+    }
+  }
+
+  private static void listApps(boolean includeSystem) {
+    try {
+      Workarounds.apply();
+      Context context = FakeContext.get();
+      PackageManager pm = context.getPackageManager();
+      if (pm == null) {
+        System.out.println("[]");
+        return;
+      }
+      List<ApplicationInfo> apps = pm.getInstalledApplications(0);
+      JSONArray array = new JSONArray();
+      for (ApplicationInfo app : apps) {
+        boolean isSystem = (app.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
+        if (!includeSystem && isSystem) {
+          continue;
+        }
+        JSONObject obj = new JSONObject();
+        obj.put("package", app.packageName);
+        String label = "";
+        try {
+          CharSequence cs = app.loadLabel(pm);
+          if (cs != null) label = cs.toString().trim();
+        } catch (Throwable ignored) {
+        }
+        if (label.isEmpty()) label = app.packageName;
+        obj.put("name", label);
+
+        String iconBase64 = "";
+        try {
+          Drawable icon = null;
+          if (app.icon != 0) {
+            try {
+              android.content.res.Resources res = pm.getResourcesForApplication(app);
+              android.util.DisplayMetrics dm = new android.util.DisplayMetrics();
+              dm.setToDefaults();
+              dm.densityDpi = android.util.DisplayMetrics.DENSITY_XXHIGH;
+              android.content.res.Configuration config = new android.content.res.Configuration();
+              config.setToDefaults();
+              res.updateConfiguration(config, dm);
+              try {
+                icon = res.getDrawableForDensity(app.icon, android.util.DisplayMetrics.DENSITY_XXHIGH, null);
+              } catch (Throwable ignored) {
+                icon = res.getDrawable(app.icon, null);
+              }
+            } catch (Throwable ignored) {
+            }
+          }
+          if (icon == null) {
+            try {
+              icon = app.loadIcon(pm);
+            } catch (Throwable ignored) {
+            }
+          }
+          if (icon != null) {
+            int size = 48;
+            Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            icon.setBounds(0, 0, size, size);
+            icon.draw(canvas);
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
+            iconBase64 = Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP);
+          }
+        } catch (Throwable ignored) {
+        }
+        obj.put("icon", iconBase64);
+        array.put(obj);
+      }
+      System.out.println(array.toString());
+    } catch (Throwable t) {
+      t.printStackTrace();
+      System.out.println("[]");
     }
   }
 

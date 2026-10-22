@@ -80,7 +80,8 @@ public final class Options {
           supportOpus = Integer.parseInt(value) == 1;
           break;
         case "startApp":
-          startApp = value;
+          value = value.trim();
+          startApp = value.startsWith("+") ? value.substring(1).trim() : value;
           break;
         case "stats":
           stats = Integer.parseInt(value) == 1;

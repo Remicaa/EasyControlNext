@@ -148,6 +148,10 @@ public class ClientStream {
       adb.runAdbCmd("rm /data/local/tmp/easycontrolnext_* ");
       adb.pushFile(AppData.applicationContext.getResources().openRawResource(R.raw.easycontrolnext_server), serverName, null);
     }
+    String startApp = device.startApp != null ? device.startApp.trim() : "";
+    if (startApp.startsWith("+")) {
+      startApp = startApp.substring(1).trim();
+    }
     String serverCmd = "app_process -Djava.class.path=" + serverName + " / com.shiyunjin.easycontrolnext.server.Server"
       + " serverPort=" + device.serverPort
       + " listenClip=" + (device.listenClip ? 1 : 0)
@@ -159,7 +163,7 @@ public class ClientStream {
       + " supportH265=" + ((device.useH265 && supportH265) ? 1 : 0)
       + " supportOpus=" + (supportOpus ? 1 : 0)
       + " token=" + toHex(token)
-      + " startApp=" + device.startApp;
+      + " startApp=" + startApp;
     // 用setsid让服务端脱离adb shell会话：以前服务端运行在交互式shell里，无线ADB一断就被SIGHUP杀死，
     // 即使视频走的是直连TCP也会整体断开。现在服务端自己管理生命周期(首次连接20秒超时、断线后等待重连)。
     // 若同端口已有服务端在等待重连，新进程会直接退出，客户端随后接回原会话。

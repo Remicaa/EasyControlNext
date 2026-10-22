@@ -5,23 +5,30 @@ package com.shiyunjin.easycontrolnext.server.helper;
 
 import android.annotation.TargetApi;
 import android.content.AttributionSource;
-import android.content.MutableContextWrapper;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.hardware.display.DisplayManager;
 import android.os.Build;
 import android.os.Process;
 
-public final class FakeContext extends MutableContextWrapper {
+import java.lang.reflect.Constructor;
+
+public final class FakeContext extends ContextWrapper {
 
   public static final String PACKAGE_NAME = "com.android.shell";
   public static final int ROOT_UID = 0; // Like android.os.Process.ROOT_UID, but before API 29
 
-  private static final FakeContext INSTANCE = new FakeContext();
+  private static FakeContext INSTANCE;
 
-  public static FakeContext get() {
+  public static synchronized FakeContext get() {
+    if (INSTANCE == null) {
+      INSTANCE = new FakeContext();
+    }
     return INSTANCE;
   }
 
   private FakeContext() {
-    super(null);
+    super(Workarounds.getSystemContext());
   }
 
   @Override
@@ -42,9 +49,25 @@ public final class FakeContext extends MutableContextWrapper {
     return builder.build();
   }
 
-  // @Override to be added on SDK upgrade for Android 14
-  @SuppressWarnings("unused")
   public int getDeviceId() {
     return 0;
+  }
+
+  @Override
+  public Context getApplicationContext() {
+    return this;
+  }
+
+  @Override
+  public Object getSystemService(String name) {
+    if (Context.DISPLAY_SERVICE.equals(name)) {
+      try {
+        Constructor<DisplayManager> ctor = DisplayManager.class.getDeclaredConstructor(Context.class);
+        ctor.setAccessible(true);
+        return ctor.newInstance(this);
+      } catch (Exception ignored) {
+      }
+    }
+    return super.getSystemService(name);
   }
 }

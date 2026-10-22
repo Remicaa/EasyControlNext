@@ -63,7 +63,11 @@ public final class Device {
     int appStackId = getAppStackId();
     if (appStackId == -1) {
       Device.execReadOutput("monkey -p " + Options.startApp + " -c android.intent.category.LAUNCHER 1");
-      appStackId = getAppStackId();
+      for (int i = 0; i < 5; i++) {
+        Thread.sleep(200);
+        appStackId = getAppStackId();
+        if (appStackId != -1) break;
+      }
     }
     if (appStackId == -1) throw new IOException("error app");
     Device.execReadOutput("am display move-stack " + appStackId + " " + displayId);
@@ -174,7 +178,7 @@ public final class Device {
     if (Device.needReset) {
       if (virtualDisplay != null) {
         int appStackId = getAppStackId();
-        if (appStackId == -1) Device.execReadOutput("am display move-stack " + appStackId + " " + Display.DEFAULT_DISPLAY);
+        if (appStackId != -1) Device.execReadOutput("am display move-stack " + appStackId + " " + Display.DEFAULT_DISPLAY);
         virtualDisplay.release();
       } else {
         if (Device.realSize != null) Device.execReadOutput("wm size " + Device.realSize.first + "x" + Device.realSize.second);
