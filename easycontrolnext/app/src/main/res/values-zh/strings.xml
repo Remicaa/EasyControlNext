@@ -128,6 +128,19 @@
   <string name="set_other_jitter_buffer">平滑缓冲(最大毫秒)</string>
   <string name="set_other_jitter_buffer_detail">短暂缓存画面以抵消Wi-Fi抖动。仅在网络抖动时增大，最多到此值。0=关闭(延迟最低)</string>
   <string name="toast_float_per_request">请开启“显示在其他应用的上层”权限后重新连接(小窗需要此权限)</string>
-    <string name="device_pair_port">配对端口</string>
+  <string name="device_pair_port">配对端口</string>
+
+  <!-- 设备启动模块 -->
+  <string name="launch_device_title">启动设备</string>
+  <string name="launch_device_subtitle">请选择启动模式</string>
+  <string name="launch_device_normal">正常启动</string>
+  <string name="launch_device_normal_detail">完整屏幕镜像</string>
+  <string name="launch_device_app_title">启动独立应用</string>
+  <string name="launch_device_app_detail">虚拟显示屏模式 (scrcpy --start-app)</string>
+  <string name="launch_device_app_loading">正在加载已安装应用…</string>
+  <string name="launch_device_app_none">未找到应用</string>
+  <string name="launch_device_app_button">启动应用</string>
+  <string name="launch_device_show_all_apps">显示系统应用</string>
+  <string name="launch_device_select_hint">选择应用</string>
 
 </resources>

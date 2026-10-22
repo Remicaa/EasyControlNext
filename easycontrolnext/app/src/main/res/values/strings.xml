@@ -130,4 +130,17 @@
   <string name="set_other_jitter_buffer_detail">Briefly holds frames to even out Wi-Fi jitter. Grows only while the network is jittery, up to this value. 0 = off (lowest latency)</string>
   <string name="toast_float_per_request">Enable \"Display over other apps\" for this app, then connect again (needed for the floating window)</string>
 
+  <!-- 设备启动模块 -->
+  <string name="launch_device_title">Launch Device</string>
+  <string name="launch_device_subtitle">Choose how to start this device</string>
+  <string name="launch_device_normal">Start Normally</string>
+  <string name="launch_device_normal_detail">Full screen mirroring</string>
+  <string name="launch_device_app_title">Launch Individual App</string>
+  <string name="launch_device_app_detail">Virtual display mode (scrcpy --start-app)</string>
+  <string name="launch_device_app_loading">Loading installed apps…</string>
+  <string name="launch_device_app_none">No apps found</string>
+  <string name="launch_device_app_button">Launch App</string>
+  <string name="launch_device_show_all_apps">Show system apps</string>
+  <string name="launch_device_select_hint">Select App</string>
+
 </resources>

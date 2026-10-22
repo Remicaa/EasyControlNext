@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:background="@drawable/background_cron"
+  android:orientation="vertical"
+  android:padding="16dp">
+
+  <!-- Title section -->
+  <TextView
+    android:id="@+id/launch_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="@string/launch_device_title"
+    android:textColor="@color/onCardBackground"
+    android:textSize="@dimen/middleFont"
+    android:textStyle="bold" />
+
+  <TextView
+    android:id="@+id/launch_subtitle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="2dp"
+    android:text="@string/launch_device_subtitle"
+    android:textColor="@color/onCardBackgroundSecond"
+    android:textSize="@dimen/smallSmallFont" />
+
+  <!-- Option 1: Start Normally -->
+  <LinearLayout
+    android:id="@+id/button_start_normal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="14dp"
+    android:background="@drawable/background_cron"
+    android:backgroundTint="@color/button"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <ImageView
+      android:layout_width="26dp"
+      android:layout_height="26dp"
+      android:layout_marginEnd="10dp"
+      android:src="@drawable/expand"
+      android:tint="@color/onButton" />
+
+    <LinearLayout
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:layout_weight="1"
+      android:orientation="vertical">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/launch_device_normal"
+        android:textColor="@color/onButton"
+        android:textSize="@dimen/smallFont"
+        android:textStyle="bold" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/launch_device_normal_detail"
+        android:textColor="@color/onButton"
+        android:textSize="@dimen/smallSmallFont"
+        android:alpha="0.8" />
+    </LinearLayout>
+
+    <ImageView
+      android:layout_width="18dp"
+      android:layout_height="18dp"
+      android:src="@drawable/chevron_right"
+      android:tint="@color/onButton" />
+  </LinearLayout>
+
+  <!-- Divider -->
+  <View
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:layout_marginTop="16dp"
+    android:layout_marginBottom="16dp"
+    android:background="#15000000" />
+
+  <!-- Option 2: Launch Individual App -->
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="@string/launch_device_app_title"
+      android:textColor="@color/onCardBackground"
+      android:textSize="@dimen/smallFont"
+      android:textStyle="bold" />
+
+    <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="2dp"
+      android:layout_marginBottom="10dp"
+      android:text="@string/launch_device_app_detail"
+      android:textColor="@color/onCardBackgroundSecond"
+      android:textSize="@dimen/smallSmallFont" />
+
+    <!-- Spinner Dropdown Container -->
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@drawable/background_cron_stroke"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:paddingStart="8dp"
+      android:paddingTop="4dp"
+      android:paddingEnd="8dp"
+      android:paddingBottom="4dp">
+
+      <Spinner
+        android:id="@+id/app_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="42dp"
+        android:backgroundTint="@color/onCardBackground"
+        android:prompt="@string/launch_device_select_hint"
+        android:spinnerMode="dialog" />
+    </LinearLayout>
+
+    <!-- Checkbox for showing system apps -->
+    <CheckBox
+      android:id="@+id/check_all_apps"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="6dp"
+      android:buttonTint="@color/onColor1"
+      android:text="@string/launch_device_show_all_apps"
+      android:textColor="@color/onCardBackgroundSecond"
+      android:textSize="@dimen/smallSmallFont" />
+
+    <!-- Launch App Button -->
+    <LinearLayout
+      android:id="@+id/button_launch_app"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="10dp"
+      android:background="@drawable/background_cron"
+      android:backgroundTint="@color/onColor1"
+      android:clickable="true"
+      android:focusable="true"
+      android:gravity="center"
+      android:orientation="horizontal"
+      android:paddingTop="11dp"
+      android:paddingBottom="11dp">
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/launch_device_app_button"
+        android:textColor="@color/onBlackBacnground"
+        android:textSize="@dimen/smallFont"
+        android:textStyle="bold" />
+
+      <ImageView
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="center"
+        android:layout_marginStart="6dp"
+        android:src="@drawable/window_restore"
+        android:tint="@color/onBlackBacnground" />
+    </LinearLayout>
+
+  </LinearLayout>
+
+</LinearLayout>
