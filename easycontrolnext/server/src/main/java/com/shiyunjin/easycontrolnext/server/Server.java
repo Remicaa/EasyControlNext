@@ -92,6 +92,7 @@ public final class Server {
     if (args.length > 0 && "listApps".equals(args[0])) {
       boolean includeSystem = args.length > 1 && "true".equalsIgnoreCase(args[1]);
       listApps(includeSystem);
+      System.exit(0);
       return;
     }
     try {
@@ -646,9 +647,13 @@ public final class Server {
         array.put(obj);
       }
       System.out.println(array.toString());
+      System.out.flush();
     } catch (Throwable t) {
       t.printStackTrace();
       System.out.println("[]");
+      System.out.flush();
+    } finally {
+      System.exit(0);
     }
   }
 

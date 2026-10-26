@@ -50,8 +50,9 @@ public class AdbTools {
 
         // 确保服务端 jar 存在于设备上
         String serverName = "/data/local/tmp/easycontrolnext_server_" + BuildConfig.VERSION_CODE + ".jar";
-        String lsOutput = adb.runAdbCmd("ls -l " + serverName);
-        if (lsOutput == null || !lsOutput.contains(".jar")) {
+        String checkCmd = "[ -f " + serverName + " ] && echo EXISTS || echo MISSING";
+        String checkOutput = adb.runAdbCmd(checkCmd);
+        if (checkOutput == null || !checkOutput.contains("EXISTS")) {
           try (InputStream is = AppData.applicationContext.getResources().openRawResource(R.raw.easycontrolnext_server)) {
             adb.pushFile(is, serverName, null);
           } catch (Exception ignored) {

@@ -146,7 +146,9 @@ public class ClientStream {
     if (isNewServer) adb.runAdbCmd("pkill -f 'easycontrolnext[.]server[.]Server'; sleep 0.3");
     if (BuildConfig.ENABLE_DEBUG_FEATURE || isNewServer) {
       adb.runAdbCmd("rm /data/local/tmp/easycontrolnext_* ");
-      adb.pushFile(AppData.applicationContext.getResources().openRawResource(R.raw.easycontrolnext_server), serverName, null);
+      try (InputStream is = AppData.applicationContext.getResources().openRawResource(R.raw.easycontrolnext_server)) {
+        adb.pushFile(is, serverName, null);
+      }
     }
     String startApp = device.startApp != null ? device.startApp.trim() : "";
     if (startApp.startsWith("+")) {
