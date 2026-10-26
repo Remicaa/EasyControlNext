@@ -126,7 +126,7 @@ public class DeviceListAdapter extends BaseAdapter {
 
       boolean includeSystem = binding.checkAllApps.isChecked();
       AdbTools.getInstalledApps(device, includeSystem, (apps, success) -> {
-        ((Activity) context).runOnUiThread(() -> {
+        AppData.uiHandler.post(() -> {
           if (!dialog.isShowing() || myReq != reqId[0]) return;
           if (success && !apps.isEmpty()) {
             String savedApp = device.startApp != null ? device.startApp.trim() : "";
@@ -175,11 +175,9 @@ public class DeviceListAdapter extends BaseAdapter {
         String selectedPkg = detail.packageName.trim();
         if (!selectedPkg.isEmpty()) {
           dialog.cancel();
-          device.startApp = selectedPkg;
-          if (!device.isTempDevice()) {
-            AppData.dbHelper.update(device);
-          }
-          Client.startDevice(device);
+          Device runDevice = device.clone(device.uuid);
+          runDevice.startApp = selectedPkg;
+          Client.startDevice(runDevice);
           return;
         }
       }

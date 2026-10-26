@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -28,7 +29,7 @@ import com.shiyunjin.easycontrolnext.app.helper.PublicTools;
 import io.github.muntashirakon.adb.AbsAdbConnectionManager;
 
 public class AdbTools {
-  private static final HashMap<String, Adb> allAdbConnect = new HashMap<>();
+  private static final ConcurrentHashMap<String, Adb> allAdbConnect = new ConcurrentHashMap<>();
   public static final ArrayList<Device> devicesList = new ArrayList<>();
   public static final HashMap<String, UsbDevice> usbDevicesList = new HashMap<>();
 
@@ -111,7 +112,7 @@ public class AdbTools {
           Collections.sort(apps, (a, b) -> a.name.compareToIgnoreCase(b.name));
           success = true;
         }
-      } catch (Exception ignored) {
+      } catch (Throwable ignored) {
       }
       callback.onResult(apps, success);
     }).start();
