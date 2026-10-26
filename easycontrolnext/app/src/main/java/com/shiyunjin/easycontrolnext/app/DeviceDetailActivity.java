@@ -203,6 +203,7 @@ public class DeviceDetailActivity extends Activity {
     device.pairKey = String.valueOf(activityDeviceDetailBinding.pairKey.getText());
     String width = String.valueOf(activityDeviceDetailBinding.customResolutionWidth.getText());
     String height = String.valueOf(activityDeviceDetailBinding.customResolutionHeight.getText());
+    device.customResolutionOnConnect = false;
     if (activityDeviceDetailBinding.customResolution.getVisibility() != View.GONE && !width.isEmpty() && !height.isEmpty()) {
       try {
         device.customResolutionWidth = Integer.parseInt(width);

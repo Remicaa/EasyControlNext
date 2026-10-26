@@ -29,9 +29,17 @@ public class DeviceConfigHelper {
 
   // 复制配置参数
   public static void copySettings(Device from, Device to) {
+    copySettings(from, to, false);
+  }
+
+  public static void copySettings(Device from, Device to, boolean overwriteIdentity) {
     if (from == null || to == null) return;
-    to.name = from.name;
-    to.address = from.address;
+    if (overwriteIdentity || to.name == null || to.name.isEmpty()) {
+      to.name = from.name;
+    }
+    if (overwriteIdentity || to.address == null || to.address.isEmpty()) {
+      to.address = from.address;
+    }
     to.startApp = from.startApp;
     to.adbPort = from.adbPort;
     to.serverPort = from.serverPort;
@@ -70,6 +78,7 @@ public class DeviceConfigHelper {
   public static JSONObject deviceToJson(Device device) {
     JSONObject obj = new JSONObject();
     try {
+      obj.put("uuid", device.uuid);
       obj.put("name", device.name);
       obj.put("type", device.type);
       obj.put("address", device.address);
@@ -124,6 +133,9 @@ public class DeviceConfigHelper {
   // 从 JSONObject 构建 Device 对象
   public static Device jsonToDevice(JSONObject obj, String uuid) {
     if (uuid == null || uuid.isEmpty()) {
+      uuid = obj.optString("uuid", "").trim();
+    }
+    if (uuid.isEmpty()) {
       uuid = UUID.randomUUID().toString();
     }
     int type = obj.optInt("type", Device.TYPE_NETWORK);
@@ -131,13 +143,18 @@ public class DeviceConfigHelper {
     device.name = obj.optString("name", "Device");
     device.address = obj.optString("address", "");
     device.startApp = obj.optString("startApp", "");
-    device.adbPort = obj.optInt("adbPort", 5555);
-    device.serverPort = obj.optInt("serverPort", 25166);
+    int adbPort = obj.optInt("adbPort", 5555);
+    device.adbPort = (adbPort >= 1 && adbPort <= 65535) ? adbPort : 5555;
+    int serverPort = obj.optInt("serverPort", 25166);
+    device.serverPort = (serverPort >= 1 && serverPort <= 65535) ? serverPort : 25166;
     device.listenClip = obj.optBoolean("listenClip", true);
     device.isAudio = obj.optBoolean("isAudio", false);
-    device.maxSize = obj.optInt("maxSize", 1600);
-    device.maxFps = obj.optInt("maxFps", 60);
-    device.maxVideoBit = obj.optInt("maxVideoBit", 4);
+    int maxSize = obj.optInt("maxSize", 1600);
+    device.maxSize = (maxSize >= 300) ? maxSize : 1600;
+    int maxFps = obj.optInt("maxFps", 60);
+    device.maxFps = (maxFps >= 10 && maxFps <= 144) ? maxFps : 60;
+    int maxVideoBit = obj.optInt("maxVideoBit", 4);
+    device.maxVideoBit = (maxVideoBit >= 1 && maxVideoBit <= 100) ? maxVideoBit : 4;
     device.useH265 = obj.optBoolean("useH265", true);
     device.connectOnStart = obj.optBoolean("connectOnStart", false);
     device.customResolutionOnConnect = obj.optBoolean("customResolutionOnConnect", false);
