@@ -124,7 +124,7 @@ public class ClientStream {
   // 服务端文件名包含服务端jar内容的CRC32。客户端只在文件不存在时才推送服务端：
   // 若文件名只含版本号，已存有同版本号旧服务端的设备会继续运行旧服务端，
   // 新旧协议不一致时会把握手/新命令的字节误当成别的控制命令执行(例如电源键、改分辨率)
-  private static synchronized String getServerName() {
+  public static synchronized String getServerName() {
     if (serverName != null) return serverName;
     CRC32 crc = new CRC32();
     try (InputStream in = AppData.applicationContext.getResources().openRawResource(R.raw.easycontrolnext_server)) {

@@ -16,7 +16,6 @@ import android.util.Base64;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import com.shiyunjin.easycontrolnext.app.BuildConfig;
 import com.shiyunjin.easycontrolnext.app.R;
 import com.shiyunjin.easycontrolnext.app.adb.Adb;
 import com.shiyunjin.easycontrolnext.app.adb.AdbConnectionManager;
@@ -50,7 +49,7 @@ public class AdbTools {
         Adb adb = connectADB(device);
 
         // 确保服务端 jar 存在于设备上
-        String serverName = "/data/local/tmp/easycontrolnext_server_" + BuildConfig.VERSION_CODE + ".jar";
+        String serverName = ClientStream.getServerName();
         String checkCmd = "[ -f " + serverName + " ] && echo EXISTS || echo MISSING";
         String checkOutput = adb.runAdbCmd(checkCmd);
         if (checkOutput == null || !checkOutput.contains("EXISTS")) {
